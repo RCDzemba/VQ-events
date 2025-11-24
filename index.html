@@ -1,1226 +1,133 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>V9 Events — Luxury Event Management</title>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Content Removal Notice</title>
     <style>
-        :root {
-            --gold: #d5b15f;
-            --dark-bg: #1c1b18;
-            --card-bg: #2a2926;
-            --light-text: #f8f8f8;
-        }
-        
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
         
         body {
-            font-family: 'Playfair Display', serif;
-            background-color: var(--dark-bg);
-            color: var(--gold);
-            scroll-behavior: smooth;
-            overflow-x: hidden;
-        }
-        
-        /* Header with hide on scroll */
-        header {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
+            background: linear-gradient(135deg, #1a2a3a, #0d1b2a);
+            color: #e0e1dd;
+            min-height: 100vh;
             display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 15px 30px;
-            background-color: rgba(28, 27, 24, 0.95);
-            z-index: 1000;
-            transition: transform 0.5s ease;
-        }
-        
-        header.hidden {
-            transform: translateY(-100%);
-        }
-        
-        .logo-container {
-            height: 60px;
-            display: flex;
-            align-items: center;
-        }
-        
-        .logo-container img { 
-            height: 100%;
-            filter: brightness(0.9);
-        }
-        
-        nav a {
-            text-decoration: none;
-            color: var(--gold);
-            margin-left: 20px;
-            font-size: 1rem;
-            font-weight: 500;
-            transition: color 0.3s ease;
-            position: relative;
-        }
-        
-        nav a:hover {
-            color: #f8f8f8;
-        }
-        
-        nav a::after {
-            content: '';
-            position: absolute;
-            width: 0;
-            height: 2px;
-            bottom: -5px;
-            left: 0;
-            background-color: var(--gold);
-            transition: width 0.3s ease;
-        }
-        
-        nav a:hover::after {
-            width: 100%;
-        }
-        
-        /* Mobile menu */
-        .mobile-menu-btn {
-            display: none;
-            background: none;
-            border: none;
-            color: var(--gold);
-            font-size: 1.5rem;
-            cursor: pointer;
-        }
-        
-        .mobile-nav {
-            display: none;
-            position: fixed;
-            top: 80px;
-            left: 0;
-            width: 100%;
-            background-color: var(--dark-bg);
-            padding: 20px;
-            z-index: 999;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
-        }
-        
-        .mobile-nav.active {
-            display: block;
-        }
-        
-        .mobile-nav a {
-            display: block;
-            padding: 15px 0;
-            text-decoration: none;
-            color: var(--gold);
-            border-bottom: 1px solid rgba(213, 177, 95, 0.2);
-        }
-        
-        /* Hero Section with Sliding Background */
-        .hero {
-            height: 100vh;
-            display: flex;
-            flex-direction: column;
             justify-content: center;
             align-items: center;
-            text-align: center;
-            position: relative;
-            overflow: hidden;
-        }
-        
-        .hero-slides {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: -1;
-        }
-        
-        .hero-slide {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-size: cover;
-            background-position: center;
-            opacity: 0;
-            transition: opacity 1.5s ease-in-out;
-        }
-        
-        .hero-slide.active {
-            opacity: 1;
-        }
-        
-        .hero h1 {
-            font-family: 'Cinzel', serif;
-            font-size: 4rem;
-            margin-bottom: 20px;
-            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.7);
-            letter-spacing: 4px;
-        }
-        
-        .hero p {
-            font-size: 1.3rem;
-            max-width: 600px;
-            text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.7);
-        }
-        
-        /* Section Styling */
-        .section {
-            padding: 80px 20px;
-        }
-        
-        .section h2 {
-            font-family: 'Cinzel', serif;
-            font-size: 2.2rem;
-            margin-bottom: 40px;
-            text-align: center;
-            position: relative;
-        }
-        
-        .section h2::after {
-            content: '';
-            position: absolute;
-            bottom: -10px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 80px;
-            height: 2px;
-            background-color: var(--gold);
-        }
-        
-        /* About Section */
-        .about-content {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 30px;
-            margin-top: 40px;
-        }
-        
-        .about-text {
-            width: 100%;
-        }
-        
-        .about-text p {
-            margin-bottom: 20px;
-            line-height: 1.8;
-            font-size: 1rem;
-        }
-        
-        .motivation-box {
-            background-color: var(--card-bg);
             padding: 20px;
-            border-radius: 10px;
-            margin-top: 30px;
-            border-left: 4px solid var(--gold);
-        }
-        
-        .motivation-box h3 {
-            font-family: 'Cinzel', serif;
-            margin-bottom: 15px;
-            color: #f8f8f8;
-        }
-        
-        .director-profile {
-            width: 100%;
-            text-align: center;
-        }
-        
-        .director-img {
-            width: 200px;
-            height: 200px;
-            border-radius: 50%;
-            object-fit: cover;
-            margin-bottom: 20px;
-            border: 3px solid var(--gold);
-        }
-        
-        .director-name {
-            font-family: 'Cinzel', serif;
-            font-size: 1.3rem;
-            margin-bottom: 10px;
-        }
-        
-        .director-title {
-            font-style: italic;
-            color: #b8a46d;
-        }
-        
-        /* Services Section */
-        .services {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 20px;
-        }
-        
-        .service-card {
-            background: var(--card-bg);
-            border-radius: 15px;
-            overflow: hidden;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-            cursor: pointer;
-            position: relative;
-            height: 250px;
-        }
-        
-        .service-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
-        }
-        
-        .service-img {
-            width: 100%;
-            height: 160px;
-            object-fit: cover;
-            transition: transform 0.5s ease;
-        }
-        
-        .service-card:hover .service-img {
-            transform: scale(1.05);
-        }
-        
-        .service-content {
-            padding: 15px;
-        }
-        
-        .service-title {
-            font-family: 'Cinzel', serif;
-            font-size: 1.2rem;
-            margin-bottom: 10px;
-        }
-        
-        /* Service Modal */
-        .service-modal {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-color: rgba(0, 0, 0, 0.8);
-            z-index: 2000;
-            justify-content: center;
-            align-items: center;
-        }
-        
-        .modal-content {
-            background-color: var(--card-bg);
-            width: 90%;
-            max-width: 800px;
-            border-radius: 15px;
-            padding: 30px;
-            position: relative;
-            animation: modalFadeIn 0.5s ease;
-        }
-        
-        @keyframes modalFadeIn {
-            from { opacity: 0; transform: translateY(-50px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        
-        .close-modal {
-            position: absolute;
-            top: 15px;
-            right: 20px;
-            font-size: 2rem;
-            cursor: pointer;
-            color: var(--gold);
-        }
-        
-        .modal-title {
-            font-family: 'Cinzel', serif;
-            font-size: 1.8rem;
-            margin-bottom: 20px;
-            text-align: center;
-        }
-        
-        .modal-details {
-            display: flex;
-            flex-direction: column;
-            gap: 20px;
-            margin-bottom: 30px;
-        }
-        
-        .modal-img {
-            border-radius: 10px;
-            overflow: hidden;
-        }
-        
-        .modal-img img {
-            width: 100%;
-            height: 200px;
-            object-fit: cover;
-        }
-        
-        .modal-text p {
-            margin-bottom: 15px;
             line-height: 1.6;
         }
         
-        .modal-btn {
-            display: block;
-            margin: 0 auto;
-            background: var(--gold);
-            color: var(--dark-bg);
-            padding: 12px 30px;
-            border: none;
-            border-radius: 30px;
-            font-family: 'Cinzel', serif;
-            font-weight: 600;
-            cursor: pointer;
-            transition: background 0.3s ease;
-        }
-        
-        .modal-btn:hover {
-            background: #c19d4d;
-        }
-        
-        /* Gallery Section */
-        .gallery-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 25px;
-        }
-        
-        .gallery-container {
-            background: var(--card-bg);
+        .container {
+            max-width: 800px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
             border-radius: 15px;
-            overflow: hidden;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
-            transition: transform 0.5s ease, box-shadow 0.5s ease;
-            position: relative;
-        }
-        
-        .gallery-container:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.7);
-        }
-        
-        .gallery-header {
-            padding: 15px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
             text-align: center;
-            border-bottom: 1px solid rgba(213, 177, 95, 0.3);
-            background: rgba(0, 0, 0, 0.3);
         }
         
-        .gallery-title {
-            font-family: 'Cinzel', serif;
-            font-size: 1.2rem;
-            margin: 0;
+        .icon {
+            font-size: 64px;
+            margin-bottom: 20px;
+            color: #ff6b6b;
         }
         
-        .gallery-slider {
-            position: relative;
-            height: 250px;
-            overflow: hidden;
-        }
-        
-        .gallery-slide {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            opacity: 0;
-            transition: opacity 1s ease-in-out;
-        }
-        
-        .gallery-slide.active {
-            opacity: 1;
-        }
-        
-        .gallery-slide img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-        
-        .gallery-nav {
-            position: absolute;
-            bottom: 10px;
-            left: 50%;
-            transform: translateX(-50%);
-            display: flex;
-            gap: 8px;
-        }
-        
-        .gallery-dot {
-            width: 10px;
-            height: 10px;
-            border-radius: 50%;
-            background-color: rgba(255, 255, 255, 0.5);
-            cursor: pointer;
-            transition: background-color 0.3s ease;
-        }
-        
-        .gallery-dot.active {
-            background-color: var(--gold);
-        }
-        
-        /* Past Events Section */
-        .past-events {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 20px;
-        }
-        
-        .event-card {
-            background: var(--card-bg);
-            border-radius: 15px;
-            overflow: hidden;
-            transition: transform 0.5s ease, opacity 0.5s ease;
-            opacity: 0.9;
-        }
-        
-        .event-card:hover {
-            transform: scale(1.03);
-            opacity: 1;
-        }
-        
-        .event-img {
-            width: 100%;
-            height: 180px;
-            object-fit: cover;
-        }
-        
-        .event-content {
-            padding: 15px;
-        }
-        
-        .event-title {
-            font-family: 'Cinzel', serif;
-            font-size: 1.2rem;
-            margin-bottom: 10px;
-        }
-        
-        .event-date {
-            color: #b8a46d;
-            font-style: italic;
-        }
-        
-        /* Contact Section */
-        .contact-container {
-            display: flex;
-            flex-direction: column;
-            gap: 30px;
-        }
-        
-        .contact-form {
-            width: 100%;
-        }
-        
-        .contact-form input, .contact-form textarea {
-            width: 100%;
-            padding: 12px;
-            margin-bottom: 15px;
-            border: 1px solid rgba(213, 177, 95, 0.3);
-            border-radius: 8px;
-            background-color: rgba(42, 41, 38, 0.7);
-            color: var(--light-text);
-            font-family: 'Playfair Display', serif;
-            font-size: 1rem;
-        }
-        
-        .contact-form input:focus, .contact-form textarea:focus {
-            outline: none;
-            border-color: var(--gold);
-        }
-        
-        .submit-btn {
-            background: var(--gold);
-            color: var(--dark-bg);
-            padding: 12px 30px;
-            border-radius: 30px;
-            border: none;
-            font-family: 'Cinzel', serif;
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: #fff;
             font-weight: 600;
-            font-size: 1rem;
-            cursor: pointer;
-            transition: background 0.3s ease;
-            display: block;
-            margin: 0 auto;
         }
         
-        .submit-btn:hover {
-            background: #c19d4d;
+        p {
+            font-size: 1.2rem;
+            margin-bottom: 25px;
+            color: #c9d1d9;
+        }
+        
+        .notice-box {
+            background: rgba(255, 255, 255, 0.08);
+            border-left: 4px solid #ff6b6b;
+            padding: 20px;
+            margin: 30px 0;
+            text-align: left;
+            border-radius: 0 8px 8px 0;
         }
         
         .contact-info {
-            width: 100%;
-            padding: 20px;
-        }
-        
-        .contact-details {
-            margin-bottom: 30px;
-        }
-        
-        .contact-item {
-            display: flex;
-            align-items: center;
-            margin-bottom: 15px;
-        }
-        
-        .contact-icon {
-            margin-right: 15px;
-            color: var(--gold);
-            font-size: 1.2rem;
-        }
-        
-        .social-links {
-            display: flex;
-            gap: 15px;
             margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
         }
         
-        .social-btn {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            width: 45px;
-            height: 45px;
-            border-radius: 50%;
-            background-color: var(--card-bg);
-            color: var(--gold);
+        .contact-info p {
+            margin-bottom: 10px;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: #415a77;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 50px;
             text-decoration: none;
+            font-weight: 500;
+            margin-top: 20px;
             transition: all 0.3s ease;
-            position: relative;
-            overflow: hidden;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
         }
         
-        .social-btn::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
-            transition: left 0.5s;
+        .btn:hover {
+            background: #4c7aa5;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
         }
         
-        .social-btn:hover::before {
-            left: 100%;
-        }
-        
-        .social-btn:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
-        }
-        
-        .instagram:hover {
-            background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
-            color: white;
-        }
-        
-        .tiktok:hover {
-            background-color: #000;
-            color: white;
-        }
-        
-        /* WhatsApp Button */
-        .whatsapp-btn {
-            position: fixed;
-            bottom: 20px;
-            right: 20px;
-            background: #25d366;
-            width: 55px;
-            height: 55px;
-            border-radius: 50%;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            z-index: 1000;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
-            transition: transform 0.3s ease;
-        }
-        
-        .whatsapp-btn:hover {
-            transform: scale(1.1);
-        }
-        
-        /* Responsive Design */
-        @media (min-width: 768px) {
-            .section {
-                padding: 100px 40px;
+        @media (max-width: 600px) {
+            .container {
+                padding: 25px 20px;
             }
             
-            .about-content {
-                flex-direction: row;
-                align-items: flex-start;
+            h1 {
+                font-size: 2rem;
             }
             
-            .about-text {
-                flex: 1;
-            }
-            
-            .director-profile {
-                flex: 0 0 300px;
-                margin-top: 0;
-            }
-            
-            .modal-details {
-                flex-direction: row;
-            }
-            
-            .contact-container {
-                flex-direction: row;
-            }
-            
-            .gallery-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-        }
-        
-        @media (min-width: 992px) {
-            header {
-                padding: 20px 60px;
-            }
-            
-            .section {
-                padding: 100px 60px;
-            }
-            
-            .hero h1 {
-                font-size: 5rem;
-            }
-            
-            .hero p {
-                font-size: 1.5rem;
-            }
-            
-            .section h2 {
-                font-size: 2.5rem;
-            }
-            
-            .gallery-grid {
-                grid-template-columns: repeat(3, 1fr);
-            }
-        }
-        
-        @media (max-width: 767px) {
-            .mobile-menu-btn {
-                display: block;
-            }
-            
-            nav {
-                display: none;
-            }
-            
-            .hero h1 {
-                font-size: 2.5rem;
-            }
-            
-            .hero p {
-                font-size: 1.1rem;
-                padding: 0 20px;
-            }
-            
-            .services, .past-events {
-                grid-template-columns: 1fr;
-            }
-            
-            .gallery-grid {
-                grid-template-columns: 1fr;
+            p {
+                font-size: 1rem;
             }
         }
     </style>
 </head>
 <body>
-    <header id="main-header">
-        <div class="logo-container">
-            <img src="VQEvents.png" alt="V9 Events Logo" />
+    <div class="container">
+        <div class="icon">©</div>
+        <h1>Content Removal Notice</h1>
+        <p>This website has been removed due to copyright concerns.</p>
+        
+        <div class="notice-box">
+            <p>The content previously available at this address has been taken down following a copyright infringement notice.</p>
+            <p>We respect intellectual property rights and have complied with the takedown request.</p>
         </div>
-        <nav>
-            <a href="#about">About</a>
-            <a href="#services">Services</a>
-            <a href="#gallery">Gallery</a>
-            <a href="#events">Past Events</a>
-            <a href="#contact">Contact</a>
-        </nav>
-        <button class="mobile-menu-btn">☰</button>
-        <div class="mobile-nav">
-            <a href="#about">About</a>
-            <a href="#services">Services</a>
-            <a href="#gallery">Gallery</a>
-            <a href="#events">Past Events</a>
-            <a href="#contact">Contact</a>
+        
+        <p>If you believe this removal was in error or have any questions, please contact us using the information below.</p>
+        
+        <div class="contact-info">
+            <p>Email: hillsgroup.pty@gmail.com</p>
+            <p>Phone: +27 (72) 211-0805</p>
         </div>
-    </header>
-    
-    <section class="hero">
-        <div class="hero-slides">
-            <div class="hero-slide active" style="background-image: url('https://images.unsplash.com/photo-1511795409834-ef04bbd61622?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80');"></div>
-            <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1519167758481-83f550bb49b3?ixlib=rb-1.2.1&auto=format&fit=crop&w=1948&q=80');"></div>
-            <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1492684223066-81342ee5ff30?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80');"></div>
-        </div>
-        <h1>VQ EVENTS</h1>
-        <p>Luxury • Heritage • Modern Excellence.</p>
-    </section>
-    
-    <section id="about" class="section">
-        <h2>ABOUT US</h2>
-        <div class="about-content">
-            <div class="about-text">
-                <p>At Q9 Events, we believe that every celebration should be an unforgettable experience. Founded with a passion for creating magical moments, our journey began over a decade ago when our founder, Isabella Laurent, envisioned a company that would redefine luxury event planning.</p>
-                <p>Our story is woven with threads of elegance, precision, and creativity. From intimate gatherings to grand celebrations, we've crafted memories that last lifetimes. Each event is a canvas where we paint with emotions, transforming visions into breathtaking realities.</p>
-                <p>We blend heritage-inspired aesthetics with modern sophistication, creating events that are both timeless and contemporary. Our attention to detail is unmatched, ensuring every element harmonizes to create a seamless, magical experience.</p>
-                
-                <div class="motivation-box">
-                    <h3>Why Choose V9 Events?</h3>
-                    <p>• Unparalleled attention to detail and personalized service</p>
-                    <p>• Exclusive partnerships with premium vendors and venues</p>
-                    <p>• Creative vision that transforms ordinary spaces into extraordinary experiences</p>
-                    <p>• Seamless execution with dedicated event managers</p>
-                    <p>• Commitment to excellence that exceeds expectations</p>
-                </div>
-            </div>
-            
-            <div class="director-profile">
-                <img src="AMI-Portrait-10.webp" alt="Isabella Laurent" class="director-img" />
-                <h3 class="director-name">Noluthando Zulu</h3>
-                <p class="director-title">Founder & Creative Director</p>
-                <p>With over 15 years in luxury event planning, Isabella's passion for creating unforgettable experiences has made V9 Events the premier choice for discerning clients worldwide.</p>
-            </div>
-        </div>
-    </section>
-    
-    <section id="services" class="section">
-        <h2>OUR SERVICES</h2>
-        <div class="services">
-            <div class="service-card" data-service="corporate">
-                <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Corporate Events" class="service-img" />
-                <div class="service-content">
-                    <h3 class="service-title">Corporate Events</h3>
-                    <p>Elegant and professional events that impress</p>
-                </div>
-            </div>
-            
-            <div class="service-card" data-service="weddings">
-                <img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Weddings" class="service-img" />
-                <div class="service-content">
-                    <h3 class="service-title">Weddings</h3>
-                    <p>Dream weddings tailored to your vision</p>
-                </div>
-            </div>
-            
-            <div class="service-card" data-service="parties">
-                <img src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Private Luxury Parties" class="service-img" />
-                <div class="service-content">
-                    <h3 class="service-title">Private Luxury Parties</h3>
-                    <p>Exclusive celebrations for special occasions</p>
-                </div>
-            </div>
-            
-            <div class="service-card" data-service="brand">
-                <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Brand Launches" class="service-img" />
-                <div class="service-content">
-                    <h3 class="service-title">Brand Launches</h3>
-                    <p>Memorable events that make an impact</p>
-                </div>
-            </div>
-        </div>
-    </section>
-    
-    <!-- Service Modal -->
-    <div id="service-modal" class="service-modal">
-        <div class="modal-content">
-            <span class="close-modal">&times;</span>
-            <h2 class="modal-title" id="modal-service-title">Service Title</h2>
-            <div class="modal-details">
-                <div class="modal-img">
-                    <img id="modal-service-img" src="" alt="Service Image" />
-                </div>
-                <div class="modal-text">
-                    <p id="modal-service-description">Service description will appear here.</p>
-                    <p>Our team of experts will work closely with you to ensure every detail is perfect, from initial concept to flawless execution.</p>
-                    <p>We handle all aspects of planning, coordination, and management so you can focus on enjoying your special occasion.</p>
-                </div>
-            </div>
-            <button class="modal-btn" id="learn-more-btn">Learn More</button>
-        </div>
+        
+        <a href="mailto:legal@companydomain.com" class="btn">Contact Momentum Technologies Group</a>
     </div>
-    
-    <section id="gallery" class="section">
-        <h2>GALLERY</h2>
-        <div class="gallery-grid" id="gallery-grid">
-            <!-- Gallery containers will be dynamically positioned here -->
-        </div>
-    </section>
-    
-    <section id="events" class="section">
-        <h2>PAST EVENTS</h2>
-        <div class="past-events">
-            <div class="event-card">
-                <img src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Heritage Gala 2024" class="event-img" />
-                <div class="event-content">
-                    <h3 class="event-title">Heritage Gala 2024</h3>
-                    <p class="event-date">March 15, 2024</p>
-                    <p>A magnificent celebration of art and culture at the Royal Museum.</p>
-                </div>
-            </div>
-            
-            <div class="event-card">
-                <img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Luxury Wedding Sandton" class="event-img" />
-                <div class="event-content">
-                    <h3 class="event-title">Luxury Wedding Sandton</h3>
-                    <p class="event-date">June 22, 2024</p>
-                    <p>An opulent wedding celebration at the prestigious Sandton Grand Hotel.</p>
-                </div>
-            </div>
-            
-            <div class="event-card">
-                <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Corporate Awards Night" class="event-img" />
-                <div class="event-content">
-                    <h3 class="event-title">Corporate Awards Night</h3>
-                    <p class="event-date">October 5, 2024</p>
-                    <p>A sophisticated awards ceremony for industry leaders.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-    
-    <section id="contact" class="section">
-        <h2>CONTACT US</h2>
-        <div class="contact-container">
-            <div class="contact-form">
-                <input type="text" placeholder="Your Name" />
-                <input type="email" placeholder="Email" />
-                <input type="text" placeholder="Phone" />
-                <textarea rows="5" placeholder="Your Message"></textarea>
-                <button class="submit-btn">Submit</button>
-            </div>
-            
-            <div class="contact-info">
-                <div class="contact-details">
-                    <h3>Get In Touch</h3>
-                    <div class="contact-item">
-                        <span class="contact-icon">📍</span>
-                        <span>23 Umlazi Unit 3,Kwa-zulu Natal, Durban 10001</span>
-                    </div>
-                    <div class="contact-item">
-                        <span class="contact-icon">📞</span>
-                        <span>+27 (73) 784-4572</span>
-                    </div>
-                    <div class="contact-item">
-                        <span class="contact-icon">✉️</span>
-                        <span>info@vqevents.com</span>
-                    </div>
-                    <div class="contact-item">
-                        <span class="contact-icon">🕒</span>
-                        <span>Mon - Fri: 9:00 AM - 6:00 PM</span>
-                    </div>
-                </div>
-                
-                <h3>Follow Us</h3>
-                <div class="social-links">
-                    <a href="#" class="social-btn instagram">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
-                            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
-                        </svg>
-                    </a>
-                    <a href="#" class="social-btn tiktok">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
-                            <path d="M19.589 6.686a4.793 4.793 0 0 1-3.77-4.245V2h-3.445v13.672a2.896 2.896 0 0 1-5.201 1.743l-.002-.001.002.001a2.895 2.895 0 0 1 3.183-4.51v-3.5a6.329 6.329 0 0 0-5.394 10.692 6.33 6.33 0 0 0 10.857-4.424V8.687a8.182 8.182 0 0 0 4.773 1.526V6.79a4.831 4.831 0 0 1-1.003-.104z"/>
-                        </svg>
-                    </a>
-                </div>
-            </div>
-        </div>
-    </section>
-    
-    <a href="https://wa.me/+27814963621" class="whatsapp-btn" target="_blank">
-        <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" width="30" alt="WhatsApp" />
-    </a>
-    
-    <script>
-        // Header hide on scroll
-        let lastScrollTop = 0;
-        const header = document.getElementById('main-header');
-        
-        window.addEventListener('scroll', function() {
-            let scrollTop = window.pageYOffset || document.documentElement.scrollTop;
-            
-            if (scrollTop > lastScrollTop && scrollTop > 100) {
-                header.classList.add('hidden');
-            } else {
-                header.classList.remove('hidden');
-            }
-            
-            lastScrollTop = scrollTop;
-        });
-        
-        // Mobile menu toggle
-        const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
-        const mobileNav = document.querySelector('.mobile-nav');
-        
-        mobileMenuBtn.addEventListener('click', function() {
-            mobileNav.classList.toggle('active');
-        });
-        
-        // Close mobile menu when clicking on a link
-        const mobileLinks = document.querySelectorAll('.mobile-nav a');
-        mobileLinks.forEach(link => {
-            link.addEventListener('click', function() {
-                mobileNav.classList.remove('active');
-            });
-        });
-        
-        // Hero background slideshow
-        let currentSlide = 0;
-        const heroSlides = document.querySelectorAll('.hero-slide');
-        
-        function changeHeroSlide() {
-            heroSlides[currentSlide].classList.remove('active');
-            currentSlide = (currentSlide + 1) % heroSlides.length;
-            heroSlides[currentSlide].classList.add('active');
-        }
-        
-        setInterval(changeHeroSlide, 5000);
-        
-        // Service modal functionality
-        const serviceCards = document.querySelectorAll('.service-card');
-        const serviceModal = document.getElementById('service-modal');
-        const closeModal = document.querySelector('.close-modal');
-        const modalTitle = document.getElementById('modal-service-title');
-        const modalImg = document.getElementById('modal-service-img');
-        const modalDescription = document.getElementById('modal-service-description');
-        const learnMoreBtn = document.getElementById('learn-more-btn');
-        
-        const serviceDetails = {
-            corporate: {
-                title: "Corporate Events",
-                img: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80",
-                description: "From executive retreats to product launches and corporate galas, we create sophisticated events that reflect your brand's identity and exceed expectations. Our corporate events are designed to impress clients, motivate employees, and strengthen business relationships."
-            },
-            weddings: {
-                title: "Luxury Weddings",
-                img: "https://images.unsplash.com/photo-1519225421980-715cb0215aed?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80",
-                description: "Your wedding day should be nothing short of magical. We specialize in creating bespoke weddings that capture your unique love story. From intimate ceremonies to grand celebrations, we handle every detail to ensure your day is perfectly unforgettable."
-            },
-            parties: {
-                title: "Private Luxury Parties",
-                img: "https://images.unsplash.com/photo-1530103862676-de8c9debad1d?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80",
-                description: "Celebrate life's special moments with style. Whether it's a milestone birthday, anniversary, or exclusive gathering, we create immersive experiences that delight your guests and create lasting memories in luxurious settings."
-            },
-            brand: {
-                title: "Brand Launches",
-                img: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80",
-                description: "Make a powerful statement with a launch event that captures attention. We design brand experiences that communicate your message effectively, engage your audience, and generate buzz that extends far beyond the event itself."
-            }
-        };
-        
-        serviceCards.forEach(card => {
-            card.addEventListener('click', function() {
-                const serviceType = this.getAttribute('data-service');
-                const service = serviceDetails[serviceType];
-                
-                modalTitle.textContent = service.title;
-                modalImg.src = service.img;
-                modalDescription.textContent = service.description;
-                
-                serviceModal.style.display = 'flex';
-            });
-        });
-        
-        closeModal.addEventListener('click', function() {
-            serviceModal.style.display = 'none';
-        });
-        
-        window.addEventListener('click', function(event) {
-            if (event.target === serviceModal) {
-                serviceModal.style.display = 'none';
-            }
-        });
-        
-        learnMoreBtn.addEventListener('click', function() {
-            alert('Redirecting to service details page...');
-            // In a real implementation, this would redirect to the service page
-            // window.location.href = '/services/' + currentService;
-        });
-        
-        // Gallery functionality
-        const galleryGrid = document.getElementById('gallery-grid');
-        
-        // Gallery data
-        const galleryData = [
-            {
-                title: "Wedding Celebrations",
-                images: [
-                    "https://images.unsplash.com/photo-1519225421980-715cb0215aed?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80",
-                    "https://images.unsplash.com/photo-1465495976277-4387d4b0e4a6?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80",
-                    "https://images.unsplash.com/photo-1465495976277-4387d4b0e4a6?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80"
-                ]
-            },
-            {
-                title: "Corporate Events",
-                images: [
-                    "https://images.unsplash.com/photo-1540575467063-178a50c2df87?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80",
-                    "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80",
-                    "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80"
-                ]
-            },
-            {
-                title: "Luxury Parties",
-                images: [
-                    "https://images.unsplash.com/photo-1530103862676-de8c9debad1d?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80",
-                    "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80",
-                    "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80"
-                ]
-            },
-            {
-                title: "Brand Launches",
-                images: [
-                    "https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80",
-                    "https://images.unsplash.com/photo-1519167758481-83f550bb49b3?ixlib=rb-1.2.1&auto=format&fit=crop&w=1948&q=80",
-                    "https://images.unsplash.com/photo-1519167758481-83f550bb49b3?ixlib=rb-1.2.1&auto=format&fit=crop&w=1948&q=80"
-                ]
-            },
-            {
-                title: "Gala Dinners",
-                images: [
-                    "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80",
-                    "https://images.unsplash.com/photo-1519225421980-715cb0215aed?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80",
-                    "https://images.unsplash.com/photo-1519225421980-715cb0215aed?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80"
-                ]
-            },
-            {
-                title: "Award Ceremonies",
-                images: [
-                    "https://images.unsplash.com/photo-1540575467063-178a50c2df87?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80",
-                    "https://images.unsplash.com/photo-1530103862676-de8c9debad1d?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80",
-                    "https://images.unsplash.com/photo-1530103862676-de8c9debad1d?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80"
-                ]
-            }
-        ];
-        
-        // Create gallery containers
-        function createGalleryContainers() {
-            galleryGrid.innerHTML = '';
-            
-            galleryData.forEach((gallery, index) => {
-                const container = document.createElement('div');
-                container.className = 'gallery-container';
-                container.setAttribute('data-index', index);
-                
-                const header = document.createElement('div');
-                header.className = 'gallery-header';
-                
-                const title = document.createElement('h3');
-                title.className = 'gallery-title';
-                title.textContent = gallery.title;
-                
-                header.appendChild(title);
-                
-                const slider = document.createElement('div');
-                slider.className = 'gallery-slider';
-                
-                gallery.images.forEach((image, imgIndex) => {
-                    const slide = document.createElement('div');
-                    slide.className = `gallery-slide ${imgIndex === 0 ? 'active' : ''}`;
-                    
-                    const img = document.createElement('img');
-                    img.src = image;
-                    img.alt = `${gallery.title} - Image ${imgIndex + 1}`;
-                    
-                    slide.appendChild(img);
-                    slider.appendChild(slide);
-                });
-                
-                const nav = document.createElement('div');
-                nav.className = 'gallery-nav';
-                
-                gallery.images.forEach((_, dotIndex) => {
-                    const dot = document.createElement('div');
-                    dot.className = `gallery-dot ${dotIndex === 0 ? 'active' : ''}`;
-                    dot.setAttribute('data-slide', dotIndex);
-                    
-                    dot.addEventListener('click', function() {
-                        const slides = slider.querySelectorAll('.gallery-slide');
-                        const dots = nav.querySelectorAll('.gallery-dot');
-                        
-                        slides.forEach(slide => slide.classList.remove('active'));
-                        dots.forEach(dot => dot.classList.remove('active'));
-                        
-                        slides[dotIndex].classList.add('active');
-                        this.classList.add('active');
-                    });
-                    
-                    nav.appendChild(dot);
-                });
-                
-                slider.appendChild(nav);
-                container.appendChild(header);
-                container.appendChild(slider);
-                
-                galleryGrid.appendChild(container);
-            });
-        }
-        
-        // Initialize gallery
-        createGalleryContainers();
-        
-        // Auto-advance gallery slides
-        function advanceGallerySlides() {
-            const containers = document.querySelectorAll('.gallery-container');
-            
-            containers.forEach(container => {
-                const slider = container.querySelector('.gallery-slider');
-                const slides = slider.querySelectorAll('.gallery-slide');
-                const dots = slider.querySelectorAll('.gallery-dot');
-                let currentSlide = 0;
-                
-                // Find current active slide
-                slides.forEach((slide, index) => {
-                    if (slide.classList.contains('active')) {
-                        currentSlide = index;
-                    }
-                });
-                
-                // Calculate next slide
-                const nextSlide = (currentSlide + 1) % slides.length;
-                
-                // Update slides and dots
-                slides[currentSlide].classList.remove('active');
-                dots[currentSlide].classList.remove('active');
-                
-                slides[nextSlide].classList.add('active');
-                dots[nextSlide].classList.add('active');
-            });
-        }
-        
-        // Set interval for gallery slides
-        setInterval(advanceGallerySlides, 4000);
-        
-        // Gallery container position shuffling
-        function shuffleGalleryContainers() {
-            const containers = Array.from(document.querySelectorAll('.gallery-container'));
-            
-            // Remove all containers
-            containers.forEach(container => {
-                galleryGrid.removeChild(container);
-            });
-            
-            // Shuffle the array
-            for (let i = containers.length - 1; i > 0; i--) {
-                const j = Math.floor(Math.random() * (i + 1));
-                [containers[i], containers[j]] = [containers[j], containers[i]];
-            }
-            
-            // Add containers back in shuffled order
-            containers.forEach(container => {
-                galleryGrid.appendChild(container);
-            });
-        }
-        
-        // Shuffle gallery containers periodically
-        setInterval(shuffleGalleryContainers, 8000);
-    </script>
 </body>
 </html>
